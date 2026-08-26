@@ -6,7 +6,7 @@ Authentication is intentionally omitted. The API uses a fixed current borrower.
 
 ## Features
 
-- Browse books and see current copy availability
+- Browse books and see current availability
 - Borrow an available copy and return an active loan
 - View active and previous loans
 - Popular books ranking
@@ -20,10 +20,10 @@ Authentication is intentionally omitted. The API uses a fixed current borrower.
 
 ## Project structure
 
-```
+```text
 backend/BookLending.Api/         API, services, EF Core, SQLite
 backend/BookLending.Api.Tests/   xUnit tests for borrow/return flows
-frontend/                Next.js app
+frontend/                        Next.js application
 ```
 
 ## Prerequisites
@@ -45,9 +45,13 @@ On startup, the application applies pending EF Core migrations and seeds the SQL
 
 ## Run the frontend
 
-Copy `frontend/.env.example` to `frontend/.env.local`.
+Create a file named `.env.local` inside the `frontend` folder and copy the value from `frontend/.env.example` into it:
 
-Then:
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:5151
+```
+
+Then, from the repository root:
 
 ```bash
 cd frontend
@@ -56,12 +60,6 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:3000`.
-
-`NEXT_PUBLIC_API_BASE_URL` in `.env.local` should point to the backend:
-
-```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:5151
-```
 
 ## Tests
 
@@ -74,5 +72,5 @@ dotnet test backend/BookLending.Api.Tests
 ## Architecture
 
 - **Backend:** Thin controllers with business logic in services, using EF Core and SQLite for persistence.
-- **Lending robustness:** Database constraints protect against multiple active loans for the same physical copy.
+- **Data integrity:** Database-level constraints ensure that a physical book copy cannot have more than one active loan at a time.
 - **Frontend:** Next.js Server Components are used for initial data loading, with Client Components and TanStack Query for interactive flows.
