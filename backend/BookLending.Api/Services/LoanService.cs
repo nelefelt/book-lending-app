@@ -10,7 +10,8 @@ namespace BookLending.Api.Services;
 
 public class LoanService(AppDbContext context) : ILoanService
 {
-    private const int SqliteUniqueConstraint = 2067;
+    // SQLite unique index constraint error code
+    private const int SqliteConstraintUniqueErrorCode = 2067;
 
     public async Task<IReadOnlyList<LoanDto>> GetLoansAsync()
     {
@@ -112,6 +113,6 @@ public class LoanService(AppDbContext context) : ILoanService
     // Handles the race condition where another request borrows the same copy before this one is saved.
     private static bool IsActiveLoanConstraintViolation(DbUpdateException exception) =>
         exception.InnerException is SqliteException sqlite
-        && sqlite.SqliteExtendedErrorCode == SqliteUniqueConstraint
+        && sqlite.SqliteExtendedErrorCode == SqliteConstraintUniqueErrorCode
         && sqlite.Message.Contains("BookCopyId", StringComparison.Ordinal);
 }
